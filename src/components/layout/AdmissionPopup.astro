@@ -1,0 +1,192 @@
+---
+import { ADMISSION_POPUP } from '../../constants';
+import { resolveApplyNowHref } from '../../lib/apply-now';
+import Icon from '../ui/Icon.astro';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const applyHref = resolveApplyNowHref(pathname);
+---
+
+<div
+  id="admission-popup"
+  hidden
+  class="fixed inset-0 z-[60] flex items-center justify-center px-4 py-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="admission-popup-title"
+  aria-describedby="admission-popup-subtitle"
+  data-delay={ADMISSION_POPUP.delayMs}
+  data-storage-key={ADMISSION_POPUP.storageKey}
+>
+  <div
+    id="admission-popup-backdrop"
+    class="absolute inset-0 bg-primary-dark/40 backdrop-blur-sm"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="admission-popup-panel relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
+  >
+    <div
+      class="relative overflow-hidden bg-[#8b3dff] px-6 pb-10 pt-10 text-center text-white"
+    >
+      <span
+        class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-black/10"
+        aria-hidden="true"></span>
+      <span
+        class="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-black/5"
+        aria-hidden="true"></span>
+
+      <button
+        type="button"
+        id="admission-popup-close"
+        aria-label="Close admissions popup"
+        class="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink shadow-sm transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#8b3dff]"
+      >
+        <Icon name="X" size={16} />
+      </button>
+
+      <span
+        class="relative mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/20"
+      >
+        <Icon name="GraduationCap" size={32} />
+      </span>
+      <h2 id="admission-popup-title" class="relative text-3xl font-bold tracking-tight">
+        {ADMISSION_POPUP.title}
+      </h2>
+      <p id="admission-popup-subtitle" class="relative mt-1.5 text-[15px] text-white/90">
+        {ADMISSION_POPUP.subtitle}
+      </p>
+    </div>
+
+    <div class="px-6 pb-6 pt-5">
+      <div class="-mt-12 mb-6 grid grid-cols-2 rounded-xl bg-white py-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] ring-1 ring-black/5 relative z-10">
+        <div class="flex flex-col items-center px-4 text-center">
+          <Icon name="Calendar" size={26} class="text-[#8b5cf6]" />
+          <p class="mt-2.5 text-[13px] text-ink-muted">{ADMISSION_POPUP.lastDate.label}</p>
+          <p class="mt-0.5 text-[15px] font-medium text-[#8b5cf6]">{ADMISSION_POPUP.lastDate.value}</p>
+        </div>
+        <div class="flex flex-col items-center border-l border-border/60 px-4 text-center">
+          <Icon name="Award" size={26} class="text-[#8b5cf6]" />
+          <p class="mt-2.5 text-[13px] text-ink-muted">{ADMISSION_POPUP.seats.label}</p>
+          <p class="mt-0.5 text-[15px] font-medium text-[#8b5cf6]">{ADMISSION_POPUP.seats.value}</p>
+        </div>
+      </div>
+
+      <ul class="space-y-3 px-1">
+        {
+          ADMISSION_POPUP.highlights.map((item) => (
+            <li class="flex items-start gap-3 text-[14.5px] text-ink">
+              <span class="mt-[7px] inline-block h-2 w-2 flex-shrink-0 rounded-full bg-[#8b5cf6]" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-7 grid grid-cols-2 gap-3">
+        <a
+          href={applyHref}
+          id="admission-popup-apply"
+          data-apply-now
+          class="inline-flex items-center justify-center rounded-lg bg-[#8b3dff] px-4 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#7a2ce8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b3dff] focus-visible:ring-offset-2"
+        >
+          {ADMISSION_POPUP.primaryCta.label}
+        </a>
+        <a
+          href={ADMISSION_POPUP.secondaryCta.href}
+          id="admission-popup-learn"
+          class="inline-flex items-center justify-center rounded-lg border border-border bg-white px-4 py-3 text-[15px] font-semibold text-ink transition-colors hover:border-[#8b3dff] hover:text-[#8b3dff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b3dff] focus-visible:ring-offset-2"
+        >
+          {ADMISSION_POPUP.secondaryCta.label}
+        </a>
+      </div>
+
+      <p class="mt-5 text-center text-[13px] text-ink-muted">{ADMISSION_POPUP.footerNote}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  #admission-popup:not([hidden]) #admission-popup-backdrop {
+    animation: admission-backdrop-in 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #admission-popup:not([hidden]) .admission-popup-panel {
+    animation: admission-popup-in 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes admission-backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes admission-popup-in {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #admission-popup:not([hidden]) .admission-popup-panel,
+    #admission-popup:not([hidden]) #admission-popup-backdrop {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const popup = document.getElementById('admission-popup');
+  if (popup) {
+    const backdrop = document.getElementById('admission-popup-backdrop');
+    const closeBtn = document.getElementById('admission-popup-close');
+    const learnBtn = document.getElementById('admission-popup-learn');
+    const applyBtn = document.getElementById('admission-popup-apply');
+    const delay = Number(popup.dataset.delay ?? 3500);
+    const storageKey = popup.dataset.storageKey ?? 'admissions-popup-dismissed';
+
+    let lastFocused: HTMLElement | null = null;
+
+    const open = () => {
+      lastFocused = document.activeElement as HTMLElement;
+      popup.hidden = false;
+      closeBtn?.focus();
+    };
+
+    const close = () => {
+      popup.hidden = true;
+      try {
+        sessionStorage.setItem(storageKey, '1');
+      } catch {}
+      lastFocused?.focus();
+    };
+
+    let alreadyDismissed = false;
+    try {
+      alreadyDismissed = sessionStorage.getItem(storageKey) === '1';
+    } catch {}
+
+    if (!alreadyDismissed) {
+      window.setTimeout(open, delay);
+    }
+
+    closeBtn?.addEventListener('click', close);
+    backdrop?.addEventListener('click', close);
+    learnBtn?.addEventListener('click', close);
+    applyBtn?.addEventListener('click', close);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !popup.hidden) close();
+    });
+  }
+</script>

@@ -1,0 +1,48 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const ACHIEVEMENTS = [
+  {
+    metric: '100%',
+    title: 'Board Exam Pass Rate',
+    detail: 'Consistent 100% pass record in Class X & XII State Board examinations.',
+  },
+  {
+    metric: '25+',
+    title: 'District & State Awards',
+    detail: 'Honors in science exhibitions, debate, athletics, and cultural fests.',
+  },
+  {
+    metric: '15:1',
+    title: 'Focused Mentorship',
+    detail: 'Dedicated faculty attention ensuring every student thrives.',
+  },
+];
+---
+
+<section class="bg-gradient-to-r from-primary-dark to-primary py-14 text-white md:py-16" id="achievements">
+  <div class="mx-auto max-w-7xl px-4 md:px-8">
+    <div class="text-center" data-reveal>
+      <h2 class="text-2xl font-bold md:text-3xl">Academic Results &amp; Achievements</h2>
+      <p class="mt-2 text-sm text-white/85 md:text-base">
+        A legacy of excellence in board results, holistic development, and student success
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        ACHIEVEMENTS.map((item, idx) => (
+          <div
+            data-reveal
+            data-reveal-delay={String(idx * 100)}
+            class="rounded-2xl border border-white/15 bg-white/10 p-6 text-center backdrop-blur-sm"
+          >
+            <p class="text-3xl font-extrabold text-white md:text-4xl">{item.metric}</p>
+            <p class="mt-2 text-base font-semibold text-white">{item.title}</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-white/85">{item.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Contact from '../components/sections/Contact.astro';
+import { PAGE_SEO } from '../constants';
+---
+
+<PageLayout
+  title={PAGE_SEO.contact.title}
+  description={PAGE_SEO.contact.description}
+  pageHeading="Contact"
+  pageDescription="Visit us or get in touch. We're here to answer your questions."
+>
+  <Contact />
+</PageLayout>

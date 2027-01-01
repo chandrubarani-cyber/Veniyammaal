@@ -1,0 +1,540 @@
+---
+import '../styles/global.css';
+import SEO from '../components/layout/SEO.astro';
+import { GALLERY_FULL_TABS as GALLERY_TABS } from '../constants/gallery';
+import { PAGE_SEO } from '../constants';
+
+const totalPhotos = GALLERY_TABS.reduce((acc, tab) => acc + tab.images.length, 0);
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+    <link rel="apple-touch-icon" href="/logo.jpeg" />
+    <link rel="shortcut icon" href="/logo.jpeg" />
+    <SEO
+      title={PAGE_SEO.gallery.title}
+      description={PAGE_SEO.gallery.description}
+    />
+  </head>
+  <body class="bg-[#f8f9fa] font-sans text-ink min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary">
+    <!-- Decorative Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden" aria-hidden="true">
+      <!-- Book -->
+      <div class="parallax-element absolute top-[10%] left-[2%]" data-speed="-0.15">
+        <svg class="text-primary opacity-20 blur-[6px] w-32 h-32 rotate-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      </div>
+      
+      <!-- Pencil -->
+      <div class="parallax-element absolute top-[60%] left-[6%]" data-speed="0.25">
+        <svg class="text-primary opacity-20 blur-[5px] w-24 h-24 -rotate-45" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+      </div>
+      
+      <!-- Ruler -->
+      <div class="parallax-element absolute top-[20%] right-[3%]" data-speed="-0.1">
+        <svg class="text-primary opacity-20 blur-[8px] w-40 h-40 rotate-[30deg]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+      </div>
+      
+      <!-- Graduation Cap -->
+      <div class="parallax-element absolute top-[75%] right-[8%]" data-speed="0.2">
+        <svg class="text-primary opacity-20 blur-[4px] w-28 h-28 -rotate-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a2 2 0 0 0-.019-3.838L12.83 4.34a2 2 0 0 0-1.66 0L2.6 7.08a2 2 0 0 0 0 3.84l8.57 2.733a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+      </div>
+
+      <!-- Atom (Science) -->
+      <div class="parallax-element absolute top-[40%] right-[30%]" data-speed="-0.08">
+        <svg class="text-primary opacity-[0.15] blur-[7px] w-48 h-48 rotate-90" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><ellipse cx="12" cy="12" rx="11" ry="4"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(120 12 12)"/></svg>
+      </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-border/40 py-3.5 sm:py-4 shadow-sm transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <a href="/" class="group flex items-center gap-2 text-sm font-semibold text-ink-muted hover:text-primary transition-colors">
+           <div class="bg-surface-muted group-hover:bg-primary/10 p-1.5 rounded-full transition-colors">
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-0.5"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+           </div>
+           <span class="hidden sm:inline">Back to Home</span>
+        </a>
+        <div class="text-center absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
+           <h1 class="text-base sm:text-lg font-bold text-ink leading-tight tracking-tight">Veniyammaal School</h1>
+           <p class="text-xs font-medium text-ink-muted uppercase tracking-wider mt-0.5">School Gallery</p>
+        </div>
+        <div class="flex items-center gap-2">
+           <div class="flex items-center justify-center gap-1.5 bg-primary/10 border border-primary/20 px-3 sm:px-4 py-1.5 rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span class="text-xs sm:text-sm font-bold text-primary">{totalPhotos} Photos</span>
+           </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 flex flex-col">
+      <!-- Category Tabs -->
+      <div class="flex justify-center mb-14 sm:mb-20">
+        <div role="tablist" class="inline-flex items-center gap-1.5 sm:gap-2 bg-white border border-border/50 p-1.5 rounded-full shadow-sm overflow-x-auto max-w-full hide-scrollbar">
+          {GALLERY_TABS.map((tab, index) => (
+            <button
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${tab.id}`}
+              id={`tab-${tab.id}`}
+              data-tab-id={tab.id}
+              data-index={index}
+              data-label={tab.label}
+              class="gallery-tab whitespace-nowrap rounded-full px-5 sm:px-6 py-2.5 text-sm sm:text-base font-semibold transition-all duration-300 aria-selected:bg-primary aria-selected:text-white aria-selected:shadow-md aria-selected:shadow-primary/20 text-ink-muted hover:text-ink hover:bg-surface-muted aria-selected:hover:bg-primary"
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Gallery Panels -->
+      <div id="gallery-panels" class="relative flex-1 grid overflow-hidden px-1">
+        {GALLERY_TABS.map((tab, index) => (
+          <div
+            role="tabpanel"
+            id={`panel-${tab.id}`}
+            aria-labelledby={`tab-${tab.id}`}
+            data-panel-id={tab.id}
+            data-index={index}
+            class={`gallery-panel col-start-1 row-start-1 transition-opacity duration-500 ease-in-out ${index === 0 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'}`}
+          >
+             <!-- Section Title -->
+             <div class="text-center mb-10 sm:mb-14">
+                <span class="inline-flex items-center justify-center text-xs font-bold text-primary tracking-widest uppercase bg-primary/5 border border-primary/10 px-3 py-1 rounded-full mb-4">
+                  Page {index + 1} of 3
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mb-4">{
+                  tab.id === 'campus' ? 'Our Campus' : 
+                  tab.id === 'activities' ? 'Academics & Labs' : 
+                  'Creativity & Events'
+                }</h2>
+                <p class="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed">
+                  {tab.id === 'campus' ? 'Explore our vibrant campus, state-of-the-art facilities, and beautifully maintained grounds designed for optimal learning.' : 
+                   tab.id === 'activities' ? 'Discover our modern laboratories and engaging academic environments where theoretical knowledge meets practical application.' :
+                   'Relive the memorable moments from our vibrant school events, cultural festivals, and inspiring creative workshops.'}
+                </p>
+             </div>
+             
+             <!-- Image / Event Grid -->
+             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {tab.events && tab.events.length > 0 ? (
+                  tab.events.map((event) => (
+                    <a href={`/gallery/events/${event.id}`} class="group relative overflow-hidden rounded-[16px] shadow-sm bg-white border border-border/40 transition-all duration-500 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 block">
+                      <div class="aspect-[4/3] w-full overflow-hidden bg-surface-muted relative">
+                        <img
+                          src={event.coverImage}
+                          alt={event.title}
+                          loading="lazy"
+                          class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 text-white text-left flex flex-col justify-end">
+                           {event.date && <p class="text-xs font-bold text-primary bg-white/95 w-fit px-2.5 py-0.5 rounded-full shadow-sm uppercase tracking-wider mb-2">{event.date}</p>}
+                           <h3 class="text-xl sm:text-2xl font-bold mb-1 shadow-sm drop-shadow-md">{event.title}</h3>
+                           {event.description && <p class="text-sm text-white/90 line-clamp-2 mt-1">{event.description}</p>}
+                        </div>
+                      </div>
+                    </a>
+                  ))
+                ) : (
+                  tab.images.map((img) => (
+                    <figure 
+                      class="gallery-item group relative overflow-hidden rounded-[16px] shadow-sm bg-white border border-border/40 transition-all duration-500 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1.5 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      data-src={img.src}
+                      data-caption={img.caption}
+                      data-category={tab.label}
+                      tabindex="0"
+                      role="button"
+                      aria-label={`View ${img.caption} full screen`}
+                    >
+                      <div class="aspect-[4/3] w-full overflow-hidden bg-surface-muted">
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          loading="lazy"
+                          class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      {/* Optional Image Caption overlay on hover */}
+                      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 translate-y-full opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                        <span class="text-sm font-semibold text-white tracking-wide">{img.caption}</span>
+                      </figcaption>
+                    </figure>
+                  ))
+                )}
+             </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Pagination / Navigation -->
+      <div class="mt-16 sm:mt-24 flex items-center justify-between border-t border-border/50 pt-8 pb-8">
+         <button id="prev-btn" class="nav-btn group flex items-center gap-2 sm:gap-3 px-2 py-2 sm:px-4 text-sm sm:text-base font-semibold text-ink-muted hover:text-primary transition-all duration-300 disabled:opacity-30 disabled:hover:text-ink-muted disabled:cursor-not-allowed">
+            <div class="bg-white border border-border/50 rounded-full p-1.5 shadow-sm group-hover:border-primary/30 group-hover:bg-primary/5 transition-colors group-disabled:bg-transparent group-disabled:border-transparent group-disabled:shadow-none">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:-translate-x-0.5 group-disabled:translate-x-0"><path d="m15 18-6-6 6-6"/></svg>
+            </div>
+            <div class="flex flex-col items-start text-left">
+              <span class="hidden sm:block text-xs font-medium uppercase tracking-wider opacity-60 mb-0.5">Previous</span>
+              <span id="prev-label" class="hidden md:block font-bold"></span>
+            </div>
+         </button>
+         
+         <div class="flex gap-2.5 sm:gap-3 items-center" role="navigation" aria-label="Pagination">
+            {GALLERY_TABS.map((_, i) => (
+              <button data-dot-index={i} class="nav-dot group relative flex items-center justify-center w-8 h-8 focus:outline-none" aria-label={`Go to page ${i + 1}`}>
+                <span class="absolute w-2.5 h-2.5 rounded-full bg-border transition-all duration-300 group-hover:bg-primary/50 group-aria-selected:bg-primary group-aria-selected:scale-[1.3] group-aria-selected:shadow-sm group-aria-selected:shadow-primary/40"></span>
+              </button>
+            ))}
+         </div>
+         
+         <button id="next-btn" class="nav-btn group flex items-center gap-2 sm:gap-3 px-2 py-2 sm:px-4 text-sm sm:text-base font-semibold text-ink-muted hover:text-primary transition-all duration-300 disabled:opacity-30 disabled:hover:text-ink-muted disabled:cursor-not-allowed">
+            <div class="flex flex-col items-end text-right">
+              <span class="hidden sm:block text-xs font-medium uppercase tracking-wider opacity-60 mb-0.5">Next</span>
+              <span id="next-label" class="hidden md:block font-bold"></span>
+            </div>
+            <div class="bg-white border border-border/50 rounded-full p-1.5 shadow-sm group-hover:border-primary/30 group-hover:bg-primary/5 transition-colors group-disabled:bg-transparent group-disabled:border-transparent group-disabled:shadow-none">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-0.5 group-disabled:translate-x-0"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+         </button>
+      </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out bg-black/95 backdrop-blur-sm" aria-modal="true" role="dialog">
+      <!-- Top Controls -->
+      <div class="absolute top-0 inset-x-0 p-4 sm:p-6 flex items-center justify-between z-20">
+        <div class="w-10"></div> <!-- Spacer for perfect centering -->
+        <h3 id="lightbox-category" class="text-white/90 font-medium tracking-wider uppercase text-xs sm:text-sm">Category</h3>
+        <button id="lightbox-close" class="text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-white/50" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button id="lightbox-prev" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-black/40 hover:bg-black/80 p-3 sm:p-4 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 z-20" aria-label="Previous image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button id="lightbox-next" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-black/40 hover:bg-black/80 p-3 sm:p-4 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 z-20" aria-label="Next image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <!-- Image Container -->
+      <div class="relative w-full h-full max-w-[90%] sm:max-w-[85%] max-h-[80vh] flex items-center justify-center p-4 mt-8 sm:mt-0 z-10" id="lightbox-img-container">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full object-contain scale-95 transition-all duration-300 ease-in-out shadow-2xl drop-shadow-2xl rounded-sm" />
+      </div>
+
+      <!-- Bottom Info -->
+      <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 flex flex-col items-center justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent z-20 pointer-events-none h-40">
+        <h4 id="lightbox-title" class="text-white text-lg sm:text-xl font-semibold mb-2 text-center drop-shadow-md">Image Title</h4>
+        <div class="flex flex-col items-center gap-1.5">
+          <p id="lightbox-count" class="text-white/80 text-sm font-medium tracking-wide">1 / 9</p>
+          <p class="text-white/40 text-xs hidden sm:block tracking-wide">Use arrow keys or buttons to navigate</p>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .parallax-element {
+        transition: transform 0.3s ease-out;
+      }
+    </style>
+
+    <script>
+      const tabs = Array.from(document.querySelectorAll('.gallery-tab')) as HTMLButtonElement[];
+      const panels = Array.from(document.querySelectorAll('.gallery-panel')) as HTMLElement[];
+      const dots = Array.from(document.querySelectorAll('.nav-dot')) as HTMLButtonElement[];
+      const prevBtn = document.getElementById('prev-btn') as HTMLButtonElement;
+      const nextBtn = document.getElementById('next-btn') as HTMLButtonElement;
+      const prevLabel = document.getElementById('prev-label') as HTMLElement;
+      const nextLabel = document.getElementById('next-label') as HTMLElement;
+      
+      let currentIndex = 0;
+      const totalTabs = tabs.length;
+      let isAnimating = false;
+
+      // Parallax effect for decorative elements
+      const parallaxElements = document.querySelectorAll('.parallax-element') as NodeListOf<HTMLElement>;
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+            parallaxElements.forEach(el => {
+              const speed = parseFloat(el.getAttribute('data-speed') || '0.1');
+              const yPos = scrollY * speed;
+              // Add a slight horizontal movement too, for extra organic feel
+              const xPos = scrollY * (speed * 0.5);
+              el.style.transform = `translate(${xPos}px, ${yPos}px)`;
+            });
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      function updateNavLabels() {
+        if (currentIndex > 0) {
+          prevBtn.disabled = false;
+          prevLabel.textContent = tabs[currentIndex - 1].dataset.label || '';
+        } else {
+          prevBtn.disabled = true;
+          prevLabel.textContent = 'None';
+        }
+
+        if (currentIndex < totalTabs - 1) {
+          nextBtn.disabled = false;
+          nextLabel.textContent = tabs[currentIndex + 1].dataset.label || '';
+        } else {
+          nextBtn.disabled = true;
+          nextLabel.textContent = 'None';
+        }
+      }
+
+      function switchTab(index: number) {
+        if (index === currentIndex || isAnimating) return;
+        isAnimating = true;
+        
+        const isNext = index > currentIndex;
+        const previousIndex = currentIndex;
+        currentIndex = index;
+
+        // Update tabs and dots state
+        tabs.forEach((tab, i) => tab.setAttribute('aria-selected', i === index ? 'true' : 'false'));
+        dots.forEach((dot, i) => dot.setAttribute('aria-selected', i === index ? 'true' : 'false'));
+
+        const prevPanel = panels[previousIndex];
+        const nextPanel = panels[index];
+
+        // Prepare incoming panel
+        nextPanel.style.transition = 'none';
+        nextPanel.classList.remove('opacity-100', 'z-10', 'pointer-events-auto', 'pointer-events-none');
+        nextPanel.classList.add('opacity-0', 'z-20', 'pointer-events-auto');
+        
+        // Force DOM reflow
+        void nextPanel.offsetWidth;
+        
+        // Restore transition
+        nextPanel.style.transition = '';
+
+        // Fade OUT previous panel
+        prevPanel.classList.remove('opacity-100', 'z-10', 'pointer-events-auto');
+        prevPanel.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+        
+        // Fade IN next panel
+        nextPanel.classList.remove('opacity-0');
+        nextPanel.classList.add('opacity-100');
+        
+        setTimeout(() => {
+          nextPanel.classList.remove('z-20');
+          nextPanel.classList.add('z-10');
+          isAnimating = false;
+        }, 500);
+
+        updateNavLabels();
+        
+        // Save state
+        sessionStorage.setItem('galleryTab', tabs[index].dataset.tabId || 'campus');
+        
+        // Scroll slightly if panels are out of view, optional but nice UX
+        const panelsContainer = document.getElementById('gallery-panels');
+        if (panelsContainer) {
+           const rect = panelsContainer.getBoundingClientRect();
+           if (rect.top < 100) {
+             window.scrollTo({ top: panelsContainer.offsetTop - 120, behavior: 'smooth' });
+           }
+        }
+      }
+
+      // Event Listeners
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => switchTab(i));
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => switchTab(i));
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) switchTab(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < totalTabs - 1) switchTab(currentIndex + 1);
+      });
+
+      // Save scroll position when navigating to an event
+      const eventLinks = document.querySelectorAll('a[href^="/gallery/events/"]');
+      eventLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          sessionStorage.setItem('galleryScroll', window.scrollY.toString());
+        });
+      });
+      
+      // Initialize State
+      const savedTabId = sessionStorage.getItem('galleryTab');
+      let initialIndex = 0;
+      if (savedTabId) {
+        const foundIndex = tabs.findIndex(t => t.dataset.tabId === savedTabId);
+        if (foundIndex !== -1) initialIndex = foundIndex;
+      }
+
+      if (initialIndex !== 0) {
+        // Apply instantly to prevent flash
+        panels.forEach((p, i) => {
+          if (i === initialIndex) {
+            p.classList.remove('opacity-0', 'translate-x-full', '-translate-x-full', 'z-0', 'pointer-events-none');
+            p.classList.add('opacity-100', 'translate-x-0', 'z-10', 'pointer-events-auto');
+          } else {
+            p.classList.remove('opacity-100', 'translate-x-0', 'z-10', 'pointer-events-auto');
+            p.classList.add('opacity-0', 'translate-x-full', 'z-0', 'pointer-events-none');
+          }
+        });
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', i === initialIndex ? 'true' : 'false'));
+        dots.forEach((d, i) => d.setAttribute('aria-selected', i === initialIndex ? 'true' : 'false'));
+        currentIndex = initialIndex;
+      } else {
+        dots[0].setAttribute('aria-selected', 'true');
+      }
+
+      updateNavLabels();
+
+      // Restore scroll position
+      const savedScroll = sessionStorage.getItem('galleryScroll');
+      if (savedScroll) {
+        setTimeout(() => {
+          window.scrollTo({ top: parseInt(savedScroll, 10), behavior: 'instant' });
+          // Optional: clear scroll so it doesn't apply on normal page reloads
+          sessionStorage.removeItem('galleryScroll');
+        }, 10);
+      }
+
+      // Lightbox Logic
+      const lightbox = document.getElementById('lightbox') as HTMLElement;
+      const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+      const lightboxCategory = document.getElementById('lightbox-category') as HTMLElement;
+      const lightboxTitle = document.getElementById('lightbox-title') as HTMLElement;
+      const lightboxCount = document.getElementById('lightbox-count') as HTMLElement;
+      const lightboxClose = document.getElementById('lightbox-close') as HTMLButtonElement;
+      const lightboxPrev = document.getElementById('lightbox-prev') as HTMLButtonElement;
+      const lightboxNext = document.getElementById('lightbox-next') as HTMLButtonElement;
+      
+      let currentGalleryItems: HTMLElement[] = [];
+      let currentLightboxIndex = 0;
+
+      function openLightbox(items: HTMLElement[], index: number) {
+        currentGalleryItems = items;
+        currentLightboxIndex = index;
+        
+        // Setup initial content instantly to avoid flash of old image
+        const item = currentGalleryItems[currentLightboxIndex];
+        lightboxImg.src = item.dataset.src || '';
+        lightboxImg.alt = item.dataset.caption || '';
+        lightboxTitle.textContent = item.dataset.caption || '';
+        lightboxCategory.textContent = item.dataset.category || '';
+        lightboxCount.textContent = `${currentLightboxIndex + 1} / ${currentGalleryItems.length}`;
+        
+        // Open animation
+        lightbox.classList.remove('opacity-0', 'pointer-events-none');
+        lightbox.classList.add('opacity-100', 'pointer-events-auto');
+        
+        // Scale animation on image
+        setTimeout(() => {
+          lightboxImg.classList.remove('scale-95');
+          lightboxImg.classList.add('scale-100');
+        }, 10);
+        
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('opacity-100', 'pointer-events-auto');
+        lightbox.classList.add('opacity-0', 'pointer-events-none');
+        lightboxImg.classList.remove('scale-100');
+        lightboxImg.classList.add('scale-95');
+        document.body.style.overflow = '';
+      }
+
+      function updateLightboxContent() {
+        if (currentGalleryItems.length === 0) return;
+        const item = currentGalleryItems[currentLightboxIndex];
+        
+        // Temporary fade for image transition
+        lightboxImg.style.opacity = '0.5';
+        lightboxImg.classList.remove('scale-100');
+        lightboxImg.classList.add('scale-95');
+        
+        setTimeout(() => {
+          lightboxImg.src = item.dataset.src || '';
+          lightboxImg.alt = item.dataset.caption || '';
+          lightboxTitle.textContent = item.dataset.caption || '';
+          lightboxCategory.textContent = item.dataset.category || '';
+          lightboxCount.textContent = `${currentLightboxIndex + 1} / ${currentGalleryItems.length}`;
+          
+          lightboxImg.style.opacity = '1';
+          lightboxImg.classList.remove('scale-95');
+          lightboxImg.classList.add('scale-100');
+        }, 150);
+      }
+
+      function nextImage() {
+        if (currentGalleryItems.length === 0) return;
+        currentLightboxIndex = (currentLightboxIndex + 1) % currentGalleryItems.length;
+        updateLightboxContent();
+      }
+
+      function prevImage() {
+        if (currentGalleryItems.length === 0) return;
+        currentLightboxIndex = (currentLightboxIndex - 1 + currentGalleryItems.length) % currentGalleryItems.length;
+        updateLightboxContent();
+      }
+
+      // Group images by tab panel so navigation cycles within the current tab
+      panels.forEach(panel => {
+        const items = Array.from(panel.querySelectorAll('.gallery-item')) as HTMLElement[];
+        items.forEach((item, index) => {
+          item.addEventListener('click', () => openLightbox(items, index));
+          item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(items, index);
+            }
+          });
+        });
+      });
+
+      // Lightbox Event Listeners
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxNext.addEventListener('click', nextImage);
+      lightboxPrev.addEventListener('click', prevImage);
+      
+      // Close on outside click
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target === document.getElementById('lightbox-img-container')) {
+          closeLightbox();
+        }
+      });
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('opacity-100')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowRight') nextImage();
+          if (e.key === 'ArrowLeft') prevImage();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import { WHY_CHOOSE } from '../../constants';
+---
+
+<section class="pb-10 md:pb-12">
+  <div class="mx-auto max-w-[960px] px-4 md:px-8">
+    <div
+      class="rounded-2xl bg-gradient-to-r from-primary-dark to-primary-light p-6 text-white md:px-8 md:py-7"
+    >
+      <h3 class="text-center text-xl font-bold md:text-2xl" data-reveal>{WHY_CHOOSE.heading}</h3>
+      <div class="mt-5 grid gap-5 md:grid-cols-3 md:gap-6">
+        {
+          WHY_CHOOSE.pillars.map((pillar, idx) => (
+            <div
+              class="flex flex-col items-center text-center"
+              data-reveal
+              data-reveal-delay={String(idx * 100)}
+            >
+              <p class="text-base font-semibold">{pillar.title}</p>
+              <p class="mt-1.5 text-sm leading-relaxed text-white/90">{pillar.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

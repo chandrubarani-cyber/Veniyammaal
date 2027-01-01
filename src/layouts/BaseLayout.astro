@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import SEO from '../components/layout/SEO.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import AdmissionPopup from '../components/layout/AdmissionPopup.astro';
+import ContextualCursor from '../components/ui/ContextualCursor.astro';
+import FloatingAdmissionsCTA from '../components/ui/FloatingAdmissionsCTA.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  includeOrgSchema?: boolean;
+}
+
+const { title, description, image, includeOrgSchema = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+    <link rel="apple-touch-icon" href="/logo.jpeg" />
+    <link rel="shortcut icon" href="/logo.jpeg" />
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      includeOrgSchema={includeOrgSchema}
+    />
+  </head>
+  <body class="flex min-h-screen flex-col bg-surface">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+      >Skip to content</a
+    >
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <AdmissionPopup />
+    <FloatingAdmissionsCTA />
+    <ContextualCursor />
+    <script>
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-revealed'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const delay = el.getAttribute('data-reveal-delay');
+              if (delay) {
+                el.style.transitionDelay = `${delay}ms`;
+              }
+              el.classList.add('is-revealed');
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

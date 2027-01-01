@@ -1,0 +1,16 @@
+---
+import { HERO_STATS } from '../../constants';
+import StatCard from '../ui/StatCard.astro';
+---
+
+<section class="bg-white py-10">
+  <div class="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 md:grid-cols-4 md:px-8">
+    {
+      HERO_STATS.map((stat, idx) => (
+        <div data-reveal data-reveal-delay={String(idx * 90)}>
+          <StatCard icon={stat.icon} value={stat.value} label={stat.label} />
+        </div>
+      ))
+    }
+  </div>
+</section>

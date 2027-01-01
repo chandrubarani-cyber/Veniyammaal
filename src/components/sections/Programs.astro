@@ -1,0 +1,29 @@
+---
+import { PROGRAMS, PROGRAMS_INTRO } from '../../constants';
+import SectionHeading from '../ui/SectionHeading.astro';
+import IconBadge from '../ui/IconBadge.astro';
+import Card from '../ui/Card.astro';
+import SideDecorations from '../ui/SideDecorations.astro';
+---
+
+<section class="relative overflow-hidden py-16 md:py-20" id="programs">
+  <SideDecorations />
+  <div class="relative mx-auto max-w-7xl px-4 md:px-8">
+    <div data-reveal>
+      <SectionHeading heading={PROGRAMS_INTRO.heading} subheading={PROGRAMS_INTRO.subheading} />
+    </div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        PROGRAMS.map((p, idx) => (
+          <div data-reveal data-reveal-delay={String(idx * 90)}>
+            <Card class="h-full text-center" interactive data-cursor="Explore →">
+              <IconBadge name={p.icon} size="md" class="mx-auto mb-3" interactive />
+              <h3 class="text-sm font-semibold text-primary">{p.title}</h3>
+              <p class="mt-2 text-xs text-ink-muted md:text-sm">{p.description}</p>
+            </Card>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

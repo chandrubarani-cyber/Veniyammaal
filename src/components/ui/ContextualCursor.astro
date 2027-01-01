@@ -1,0 +1,94 @@
+---
+/**
+ * Contextual "View / Explore" Pill Cursor
+ * Activates only on fine-pointer (desktop) devices with reduced-motion off.
+ * Add `data-cursor="View"` or `data-cursor="Explore →"` to any interactive card or gallery item.
+ */
+---
+
+<div
+  id="contextual-cursor"
+  aria-hidden="true"
+  class="pointer-events-none fixed left-0 top-0 z-[9999] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white shadow-lg ring-1 ring-white/20 backdrop-blur-sm transition-[opacity,transform] duration-200 ease-out"
+  style="opacity: 0; transform: translate(-50%, -50%) scale(0.85);"
+>
+  <span id="contextual-cursor-label">View</span>
+</div>
+
+<script>
+  const cursor = document.getElementById('contextual-cursor');
+  const label = document.getElementById('contextual-cursor-label');
+
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (cursor && label && isFinePointer && !prefersReducedMotion) {
+    cursor.classList.remove('hidden');
+    cursor.classList.add('flex');
+
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let isVisible = false;
+    let rafId: number | null = null;
+
+    const lerp = (start: number, end: number, factor: number) =>
+      start + (end - start) * factor;
+
+    const render = () => {
+      currentX = lerp(currentX, targetX, 0.22);
+      currentY = lerp(currentY, targetY, 0.22);
+
+      cursor.style.left = `${currentX}px`;
+      cursor.style.top = `${currentY}px`;
+
+      if (
+        isVisible ||
+        Math.abs(targetX - currentX) > 0.5 ||
+        Math.abs(targetY - currentY) > 0.5
+      ) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const showCursor = (text: string) => {
+      label.textContent = text;
+      if (!isVisible) {
+        isVisible = true;
+        cursor.style.opacity = '1';
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        if (!rafId) rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const hideCursor = () => {
+      if (isVisible) {
+        isVisible = false;
+        cursor.style.opacity = '0';
+        cursor.style.transform = 'translate(-50%, -50%) scale(0.85)';
+      }
+    };
+
+    document.addEventListener(
+      'mousemove',
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+
+        const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cursor]');
+        if (target) {
+          const text = target.getAttribute('data-cursor') || 'View';
+          showCursor(text);
+        } else {
+          hideCursor();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', hideCursor);
+  }
+</script>

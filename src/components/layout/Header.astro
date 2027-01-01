@@ -1,0 +1,154 @@
+---
+import { HEADER_NAV, SITE } from '../../constants';
+import { resolveApplyNowHref } from '../../lib/apply-now';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const applyHref = resolveApplyNowHref(pathname);
+---
+
+<header class="sticky top-0 z-40 border-b border-border/80 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+    <a href="/" class="flex items-center gap-3" aria-label={`${SITE.name} home`}>
+      <img
+        src={SITE.logo}
+        alt={`${SITE.name} logo`}
+        width="44"
+        height="44"
+        class="h-10 w-10 rounded-full object-contain ring-1 ring-border md:h-11 md:w-11"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="flex flex-col leading-tight">
+        <span class="text-sm font-bold text-primary md:text-base"
+          >Sri Veniyammaal Matric Hr. Sec. School</span
+        >
+        <span class="text-[10px] text-ink-muted md:text-xs">Excellence in Education</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
+      {
+        HEADER_NAV.map((item) => (
+          <a
+            href={item.href}
+            class={`relative text-sm font-medium transition-colors hover:text-primary after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full ${
+              pathname === item.href ? 'text-primary after:w-full' : 'text-ink after:w-0'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <Button href={applyHref} variant="primary" size="sm" dataApplyNow>Apply Now</Button>
+    </nav>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink md:hidden"
+    >
+      <Icon name="Menu" size={24} />
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="fixed inset-0 z-50 md:hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+  >
+    <div
+      id="mobile-menu-backdrop"
+      class="absolute inset-0 bg-black/40"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute right-0 top-0 flex h-full w-[80%] max-w-sm flex-col bg-white shadow-xl">
+      <div class="flex items-center justify-between border-b border-border px-4 py-3">
+        <span class="text-sm font-bold text-primary">Menu</span>
+        <button
+          type="button"
+          id="mobile-menu-close"
+          aria-label="Close menu"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink"
+        >
+          <Icon name="X" size={22} />
+        </button>
+      </div>
+      <nav aria-label="Mobile" class="flex flex-col gap-1 px-2 py-4">
+        {
+          HEADER_NAV.map((item) => (
+            <a
+              href={item.href}
+              class="rounded-md px-3 py-2 text-base font-medium text-ink hover:bg-primary-50 hover:text-primary"
+              data-mobile-link
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <div class="px-3 pt-3">
+          <Button href={applyHref} variant="primary" size="md" class="w-full" dataApplyNow
+            >Apply Now</Button
+          >
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]');
+
+  let lastFocused: HTMLElement | null = null;
+
+  const open = () => {
+    if (!menu || !toggle) return;
+    lastFocused = document.activeElement as HTMLElement;
+    menu.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  };
+
+  const close = () => {
+    if (!menu || !toggle) return;
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    lastFocused?.focus();
+  };
+
+  toggle?.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
+  backdrop?.addEventListener('click', close);
+  links.forEach((link) => link.addEventListener('click', close));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hidden) close();
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-apply-now]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const href = link.getAttribute('href') ?? '';
+      if (!href.startsWith('#')) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (target as HTMLElement).setAttribute('tabindex', '-1');
+      (target as HTMLElement).focus({ preventScroll: true });
+    });
+  });
+</script>

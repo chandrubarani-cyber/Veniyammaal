@@ -1,0 +1,36 @@
+---
+import { MISSION_VISION } from '../../constants';
+import Card from '../ui/Card.astro';
+import IconBadge from '../ui/IconBadge.astro';
+---
+
+<section class="bg-surface-muted py-10">
+  <div class="mx-auto grid max-w-7xl gap-6 px-4 md:grid-cols-2 md:px-8">
+    <Card solidHover>
+      <IconBadge name="Target" size="md" class="mb-4" solidHover />
+      <h3
+        class="text-xl font-bold text-primary transition duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white"
+      >
+        {MISSION_VISION.mission.title}
+      </h3>
+      <p
+        class="mt-2 text-sm text-ink-muted transition duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white/90 md:text-base"
+      >
+        {MISSION_VISION.mission.text}
+      </p>
+    </Card>
+    <Card solidHover>
+      <IconBadge name="Eye" size="md" class="mb-4" solidHover />
+      <h3
+        class="text-xl font-bold text-primary transition duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white"
+      >
+        {MISSION_VISION.vision.title}
+      </h3>
+      <p
+        class="mt-2 text-sm text-ink-muted transition duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white/90 md:text-base"
+      >
+        {MISSION_VISION.vision.text}
+      </p>
+    </Card>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import IconBadge from './IconBadge.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  icon?: IconName;
+  value: string;
+  label: string;
+  tone?: 'surface' | 'onPrimary';
+}
+
+const { icon, value, label, tone = 'surface' } = Astro.props;
+
+const toneCls =
+  tone === 'onPrimary'
+    ? 'bg-white/10 text-white border-white/20'
+    : 'bg-white text-ink border-border';
+
+const valueCls = tone === 'onPrimary' ? 'text-white' : 'text-primary';
+
+const labelCls = tone === 'onPrimary' ? 'text-white/80' : 'text-ink-muted';
+---
+
+<div class={`flex flex-col items-center rounded-xl border p-6 text-center shadow-sm ${toneCls}`}>
+  {icon && <IconBadge name={icon} size="md" class="mb-3" />}
+  <div class={`text-3xl font-bold md:text-4xl ${valueCls}`}>{value}</div>
+  <div class={`mt-1 text-sm ${labelCls}`}>{label}</div>
+</div>

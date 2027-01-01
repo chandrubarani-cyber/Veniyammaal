@@ -1,0 +1,135 @@
+---
+import type { IconName } from '../../lib/icons';
+import Icon from './Icon.astro';
+
+interface Props {
+  left?: IconName[];
+  right?: IconName[];
+}
+
+const {
+  left = ['BookOpen', 'GraduationCap', 'Lightbulb'],
+  right = ['Palette', 'FlaskConical', 'Globe'],
+} = Astro.props;
+
+const sizes = [96, 128, 88];
+const speeds = [90, 140, 110];
+---
+
+<div
+  class="parallax-gutter pointer-events-none absolute inset-y-0 left-0 hidden w-28 overflow-hidden lg:block xl:w-40 2xl:w-48"
+  aria-hidden="true"
+  data-parallax-gutter
+>
+  {
+    left.map((name, i) => (
+      <span
+        class={`parallax-icon parallax-icon-${i} absolute inline-flex text-primary/[0.08]`}
+        data-parallax-speed={speeds[i] ?? 100}
+      >
+        <Icon name={name} size={sizes[i] ?? 96} />
+      </span>
+    ))
+  }
+</div>
+<div
+  class="parallax-gutter pointer-events-none absolute inset-y-0 right-0 hidden w-28 overflow-hidden lg:block xl:w-40 2xl:w-48"
+  aria-hidden="true"
+  data-parallax-gutter
+>
+  {
+    right.map((name, i) => (
+      <span
+        class={`parallax-icon parallax-icon-${i + 3} absolute inline-flex text-primary/[0.08]`}
+        data-parallax-speed={speeds[i] ?? 100}
+      >
+        <Icon name={name} size={sizes[i] ?? 96} />
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .parallax-icon {
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    transition: transform 200ms linear;
+  }
+
+  .parallax-icon-0 {
+    top: 8%;
+    left: 18%;
+  }
+  .parallax-icon-1 {
+    top: 44%;
+    left: 32%;
+  }
+  .parallax-icon-2 {
+    top: 80%;
+    left: 10%;
+  }
+  .parallax-icon-3 {
+    top: 10%;
+    right: 22%;
+  }
+  .parallax-icon-4 {
+    top: 50%;
+    right: 8%;
+  }
+  .parallax-icon-5 {
+    top: 82%;
+    right: 34%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .parallax-icon {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type ParallaxIcon = HTMLElement & { __baseY?: number };
+
+  const sections = Array.from(
+    document.querySelectorAll<HTMLElement>('section:has([data-parallax-gutter])')
+  );
+
+  if (sections.length > 0) {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const entries = sections.map((section) => ({
+      section,
+      icons: Array.from(section.querySelectorAll<ParallaxIcon>('.parallax-icon')),
+    }));
+
+    let ticking = false;
+
+    const update = () => {
+      const vh = window.innerHeight;
+      for (const { section, icons } of entries) {
+        const rect = section.getBoundingClientRect();
+        const total = vh + rect.height;
+        if (rect.bottom < -200 || rect.top > vh + 200) continue;
+        const progress = (vh - rect.top) / total;
+        const centered = Math.max(0, Math.min(1, progress)) - 0.5;
+        for (const icon of icons) {
+          const speed = Number(icon.dataset.parallaxSpeed ?? 100);
+          const y = reduced ? 0 : centered * speed;
+          icon.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        }
+      }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>

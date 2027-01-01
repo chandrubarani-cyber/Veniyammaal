@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import PrincipalMessage from '../components/sections/PrincipalMessage.astro';
+import MissionVision from '../components/sections/MissionVision.astro';
+import Stats from '../components/sections/Stats.astro';
+import Programs from '../components/sections/Programs.astro';
+import WhyChoose from '../components/sections/WhyChoose.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Admissions from '../components/sections/Admissions.astro';
+import Achievements from '../components/sections/Achievements.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Leadership from '../components/sections/Leadership.astro';
+import CollectiveVision from '../components/sections/CollectiveVision.astro';
+import Contact from '../components/sections/Contact.astro';
+---
+
+<BaseLayout includeOrgSchema>
+  <Hero />
+  <PrincipalMessage />
+  <MissionVision />
+  <Stats />
+  <div class="bg-gradient-to-br from-primary-50 via-white to-primary-50">
+    <Programs />
+    <WhyChoose />
+  </div>
+  <Gallery />
+  <Achievements />
+  <Testimonials />
+  <Admissions />
+  <div class="bg-gradient-to-br from-primary-50 via-white to-primary-50">
+    <Leadership />
+    <CollectiveVision />
+  </div>
+  <Contact />
+</BaseLayout>

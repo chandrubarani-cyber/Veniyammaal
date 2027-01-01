@@ -1,0 +1,31 @@
+---
+interface Props {
+  class?: string;
+  padded?: boolean;
+  interactive?: boolean;
+  solidHover?: boolean;
+}
+
+const {
+  class: className = '',
+  padded = true,
+  interactive = false,
+  solidHover = false,
+} = Astro.props;
+
+const base = 'rounded-xl border border-border bg-white shadow-sm';
+
+const liftCls = interactive
+  ? 'group cursor-default transition duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl'
+  : '';
+
+const solidCls = solidHover
+  ? 'group cursor-default transition duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:border-primary hover:bg-primary hover:shadow-xl hover:shadow-primary/30'
+  : '';
+---
+
+<div
+  class={[base, padded ? 'p-6' : '', liftCls, solidCls, className].filter(Boolean).join(' ')}
+>
+  <slot />
+</div>

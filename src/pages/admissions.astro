@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Admissions from '../components/sections/Admissions.astro';
+import { PAGE_SEO } from '../constants';
+---
+
+<PageLayout
+  title={PAGE_SEO.admissions.title}
+  description={PAGE_SEO.admissions.description}
+  pageHeading="Admissions"
+  pageDescription="Join our family of learners and begin your journey towards excellence."
+>
+  <Admissions />
+</PageLayout>

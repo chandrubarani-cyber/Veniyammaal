@@ -1,0 +1,104 @@
+---
+import { SITE, FOOTER_NAV, CONTACT_BLOCKS } from '../../constants';
+import SocialIcon from '../ui/SocialIcon.astro';
+
+const year = new Date().getFullYear();
+
+const socials = [
+  { href: SITE.social.facebook, label: 'Facebook', network: 'facebook' as const },
+  { href: SITE.social.instagram, label: 'Instagram', network: 'instagram' as const },
+  { href: SITE.social.youtube, label: 'YouTube', network: 'youtube' as const },
+  { href: SITE.social.linkedin, label: 'LinkedIn', network: 'linkedin' as const },
+];
+
+const contactBlock = CONTACT_BLOCKS;
+const addressLines = contactBlock[0]!.lines;
+const phoneLines = contactBlock[1]!.lines;
+const emailLines = contactBlock[2]!.lines;
+---
+
+<footer class="bg-footer text-white">
+  <div class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <img
+            src={SITE.logo}
+            alt={`${SITE.name} logo`}
+            width="48"
+            height="48"
+            class="h-12 w-12 rounded-full bg-white object-contain p-1 ring-1 ring-white/20"
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="text-base font-bold">{SITE.name}</p>
+        </div>
+        <p class="mt-3 text-sm text-white/80">
+          {SITE.tagline}. A Matriculation-affiliated school committed to holistic education.
+        </p>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider">Quick Links</p>
+        <ul class="mt-3 space-y-2 text-sm text-white/80">
+          {
+            FOOTER_NAV.quickLinks.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-white">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider">Academics</p>
+        <ul class="mt-3 space-y-2 text-sm text-white/80">
+          {
+            FOOTER_NAV.academics.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-white">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider">Contact Us</p>
+        <ul class="mt-3 space-y-2 text-sm text-white/80">
+          {addressLines.map((line) => <li>{line}</li>)}
+          {phoneLines.slice(0, 1).map((line) => <li>{line}</li>)}
+          {emailLines.slice(0, 1).map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between"
+    >
+      <p class="text-xs text-white/70">
+        © {year}
+        {SITE.name}. All rights reserved.
+      </p>
+      <ul class="flex items-center gap-3">
+        {
+          socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                aria-label={s.label}
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                rel="noopener"
+                target="_blank"
+              >
+                <SocialIcon network={s.network} size={16} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

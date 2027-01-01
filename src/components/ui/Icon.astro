@@ -1,0 +1,86 @@
+---
+import {
+  Users,
+  BookOpen,
+  Trophy,
+  Gem,
+  Lightbulb,
+  Mic,
+  TrendingUp,
+  Monitor,
+  Palette,
+  Globe,
+  FlaskConical,
+  Dumbbell,
+  Calendar,
+  FileText,
+  CheckCircle2,
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Menu,
+  X,
+  ChevronRight,
+  Download,
+  ArrowRight,
+  Target,
+  Eye,
+  GraduationCap,
+  Award,
+  Check,
+  Play,
+  Sparkles,
+} from '@lucide/astro';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  size?: number;
+  strokeWidth?: number;
+  ariaLabel?: string;
+}
+
+const { name, class: className = '', size = 24, strokeWidth = 2, ariaLabel } = Astro.props;
+
+const registry = {
+  Users,
+  BookOpen,
+  Trophy,
+  Gem,
+  Lightbulb,
+  Mic,
+  TrendingUp,
+  Monitor,
+  Palette,
+  Globe,
+  FlaskConical,
+  Dumbbell,
+  Calendar,
+  FileText,
+  CheckCircle2,
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Menu,
+  X,
+  ChevronRight,
+  Download,
+  ArrowRight,
+  Target,
+  Eye,
+  GraduationCap,
+  Award,
+  Check,
+  Play,
+  Sparkles,
+} as const;
+
+const Component = registry[name];
+
+const a11y = ariaLabel ? { 'aria-label': ariaLabel } : { 'aria-hidden': 'true' };
+---
+
+<Component class={className} size={size} strokeWidth={strokeWidth} {...a11y} />

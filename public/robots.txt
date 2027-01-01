@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sriveniyammaal.edu.in/sitemap-index.xml
